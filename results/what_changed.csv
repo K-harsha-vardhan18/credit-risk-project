@@ -1,0 +1,16 @@
+Step,Model,ROC-AUC,PR-AUC,Brier,ECE
+"Old method: leaky cleaning, capped ratio, trees weighted",Logistic Regression,0.851531,0.375215,0.0510988,0.0114725
+"Old method: leaky cleaning, capped ratio, trees weighted",Random Forest,0.859385,0.373916,0.133732,0.250507
+"Old method: leaky cleaning, capped ratio, trees weighted",XGBoost,0.860185,0.386922,0.135806,0.239561
++ clean using training rows only,Logistic Regression,0.851514,0.375231,0.0510973,0.0114063
++ clean using training rows only,Random Forest,0.859383,0.373845,0.133821,0.25057
++ clean using training rows only,XGBoost,0.860301,0.38724,0.136009,0.2399
++ new DebtRatio columns,Logistic Regression,0.852585,0.376503,0.0510211,0.0112959
++ new DebtRatio columns,Random Forest,0.860184,0.374339,0.132819,0.249578
++ new DebtRatio columns,XGBoost,0.859888,0.386897,0.134677,0.237684
++ no class weights,Logistic Regression,0.852585,0.376503,0.0510211,0.0112959
++ no class weights,Random Forest,0.863687,0.397499,0.0492674,0.0060959
++ no class weights,XGBoost,0.863113,0.391028,0.0494764,0.00428985
++ 25% fewer training rows (80% of data down to 60%),Logistic Regression,0.852517,0.376005,0.0510381,0.0113026
++ 25% fewer training rows (80% of data down to 60%),Random Forest,0.863184,0.397299,0.0492928,0.00577391
++ 25% fewer training rows (80% of data down to 60%),XGBoost,0.861924,0.389305,0.0495955,0.00515143

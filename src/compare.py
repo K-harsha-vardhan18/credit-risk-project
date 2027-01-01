@@ -18,7 +18,6 @@ from src.cleaning import DEBT_OPTIONS, load_data, split_data
 from src.training import MODELS, cross_validate
 
 METRICS = ["ROC-AUC", "PR-AUC", "Brier", "ECE"]
-OLD_WEIGHTED = ("Random Forest", "XGBoost")
 
 
 def debt_ratio_evidence(X, y):
@@ -64,13 +63,14 @@ def compare_debt_options(X, y):
 
 def what_changed(X, y, debt_option):
     """Apply the fixes one at a time, so each one's effect can be seen."""
+    old = config.OLD_WEIGHTED_MODELS
     steps = [
         ("Old method: leaky cleaning, capped ratio, trees weighted",
-         dict(debt_option="cap", weighted=OLD_WEIGHTED, leaky=True)),
+         dict(debt_option="cap", weighted=old, leaky=True)),
         ("+ clean using training rows only",
-         dict(debt_option="cap", weighted=OLD_WEIGHTED)),
+         dict(debt_option="cap", weighted=old)),
         ("+ new DebtRatio columns",
-         dict(debt_option=debt_option, weighted=OLD_WEIGHTED)),
+         dict(debt_option=debt_option, weighted=old)),
         ("+ no class weights",
          dict(debt_option=debt_option, weighted=config.WEIGHTED_MODELS)),
         ("+ 25% fewer training rows (80% of data down to 60%)",

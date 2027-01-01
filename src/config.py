@@ -7,3 +7,7 @@ DEBT_OPTION = "amount"
 # Names of models trained with class weights. Empty: all three are unweighted,
 # because weights inflate the probabilities this project is about.
 WEIGHTED_MODELS = ()
+
+# Settings of the original notebook, kept only for the old-versus-new comparison
+OLD_DEBT_OPTION = "cap"
+OLD_WEIGHTED_MODELS = ("Random Forest", "XGBoost")

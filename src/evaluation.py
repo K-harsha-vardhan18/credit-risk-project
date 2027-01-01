@@ -71,14 +71,17 @@ def threshold_table(y_true, p, thresholds):
     return pd.DataFrame(rows)
 
 
-def calibration_chart(y_true, before, after, model_name, method, path):
-    """Predicted risk against the share who really defaulted, in ten equal-sized groups."""
+def calibration_chart(y_true, before, after, path):
+    """Predicted risk against the share who really defaulted, in ten equal-sized groups.
+
+    ``before`` and ``after`` are (label, probabilities) pairs.
+    """
     ink, muted = "#191919", "#666666"
     fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor="#ffffff")
     ax.set_facecolor("#ffffff")
 
     curves = {}
-    for label, p in ((f"Before ({model_name})", before), (f"After ({method})", after)):
+    for label, p in (before, after):
         actual, predicted = calibration_curve(y_true, p, n_bins=10, strategy="quantile")
         curves[label] = (predicted, actual)
     top = max(max(x.max(), y.max()) for x, y in curves.values()) * 1.08

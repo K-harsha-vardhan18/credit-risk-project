@@ -37,6 +37,7 @@ def run(df, debt_option, weighted=(), chart_path=None):
 
     # 2. Fit everything on training rows
     cleaner = CreditCleaner(debt_option).fit(X_train)
+    raw_train, raw_test = X_train, X_test
     X_train, X_cal, X_test = (cleaner.transform(X) for X in (X_train, X_cal, X_test))
     fitted = {
         name: make_model(name, y_train, weighted=name in weighted).fit(X_train, y_train)
@@ -68,15 +69,29 @@ def run(df, debt_option, weighted=(), chart_path=None):
         row["Expected loss ($)"] = versions[row["Calibration"]].sum() * LOAN_AMOUNT
         row["Actual loss ($)"] = int(y_test.sum()) * LOAN_AMOUNT
 
+    # 5. For comparison only: the old notebook's settings, scored on the same people
+    old_cleaner = CreditCleaner(config.OLD_DEBT_OPTION).fit(raw_train)
+    old_train, old_test = old_cleaner.transform(raw_train), old_cleaner.transform(raw_test)
+    p_old = {}
+    for name in MODELS:
+        old = make_model(name, y_train, weighted=name in config.OLD_WEIGHTED_MODELS)
+        p_old[name] = old.fit(old_train, y_train).predict_proba(old_test)[:, 1]
+    old_vs_new = [
+        {"Model": name, "Settings": label, **score(y_test, p[name])}
+        for name in MODELS for label, p in (("old", p_old), ("new", p_test))
+    ]
+
     if chart_path:
-        # If "None" wins, still show the better of the two calibrators as "after"
-        shown = chosen if chosen != "None" else calibrator_brier.drop("None").idxmin()
-        calibration_chart(y_test, versions["None"], versions[shown], best, shown, chart_path)
+        calibration_chart(
+            y_test, (f"Before: {best}, old settings", p_old[best]),
+            (f"After: {best}, new settings", versions[chosen]), chart_path,
+        )
 
     return {
         "models": pd.DataFrame(models),
         "auc_gaps": pd.DataFrame(gaps),
         "calibration": pd.DataFrame(calibration),
+        "old_vs_new": pd.DataFrame(old_vs_new),
         "thresholds": threshold_table(y_test, versions[chosen], THRESHOLDS),
         "choices": {
             "debt_option": debt_option,
@@ -105,7 +120,7 @@ def main():
     )
     (args.out / "choices.json").write_text(json.dumps(results["choices"], indent=2) + "\n")
     print(json.dumps(results["choices"], indent=2))
-    for name in ("models", "auc_gaps", "calibration", "thresholds"):
+    for name in ("models", "auc_gaps", "calibration", "old_vs_new", "thresholds"):
         results[name].to_csv(args.out / f"final_{name}.csv", index=False, float_format="%.6g")
         print(f"\n{name}\n{results[name].round(4).to_string(index=False)}")
 

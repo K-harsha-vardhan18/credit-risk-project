@@ -5,8 +5,6 @@ scipy==1.18.0
 scikit-learn==1.9.0
 xgboost==3.4.1
 matplotlib==3.11.1
-seaborn==0.13.2
-statsmodels==0.14.6
 
 # To run the notebook and the tests
 ipykernel==7.4.0
