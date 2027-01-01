@@ -45,9 +45,14 @@ DEBT_OPTIONS = {
 
 
 def load_data(path="data/cs-training.csv"):
-    """Read the CSV and drop rows with the impossible age of 0."""
+    """Read the CSV and drop rows with the impossible age of 0.
+
+    Rows are sorted by their contents, so the seeded split gives the same
+    result for any copy of the dataset, whatever order its rows are in.
+    """
     df = pd.read_csv(path, index_col=0)
-    return df[df["age"] > 0]
+    df = df[df["age"] > 0]
+    return df.sort_values(sorted(df.columns), ignore_index=True)
 
 
 def split_data(df, seed=SEED):

@@ -104,3 +104,11 @@ def test_load_drops_age_zero(credit_data, tmp_path):
     df = load_data(tmp_path / "d.csv")
     assert len(df) == len(credit_data) - 1
     assert df["age"].min() > 0
+
+
+def test_row_order_in_the_file_does_not_matter(credit_data, tmp_path):
+    credit_data.to_csv(tmp_path / "a.csv")
+    credit_data.sample(frac=1, random_state=1).to_csv(tmp_path / "b.csv")
+    a, b = (split_data(load_data(tmp_path / name)) for name in ("a.csv", "b.csv"))
+    pd.testing.assert_frame_equal(a[0], b[0])
+    pd.testing.assert_frame_equal(a[2], b[2])
