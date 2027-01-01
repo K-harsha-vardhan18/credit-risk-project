@@ -1,0 +1,4 @@
+Monthly income,Rows,Median DebtRatio,DebtRatio above 1,DebtRatio is a whole number,DebtRatio x (income + 1) is whole,Median rebuilt dollars,Default rate
+above 1,70905,0.290696,0.0432833,0.0203371,1,1666,0.0703759
+0 or 1,1278,799.25,0.931925,0.871674,1,1022.5,0.0344288
+missing,17816,1149,0.938707,1,1,1149,0.055119

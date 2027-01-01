@@ -1,0 +1,21 @@
+{
+  "debt_option": "amount",
+  "weighted_models": [],
+  "model": "Random Forest",
+  "calibrator": "None",
+  "cv_roc_auc": {
+    "Logistic Regression": 0.85259,
+    "Random Forest": 0.86369,
+    "XGBoost": 0.86311
+  },
+  "calibration_set_brier": {
+    "None": 0.04933,
+    "Platt": 0.05079,
+    "Isotonic": 0.049396
+  },
+  "rows": {
+    "train": 89999,
+    "calibration": 30000,
+    "test": 30000
+  }
+}

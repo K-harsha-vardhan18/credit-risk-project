@@ -1,0 +1,16 @@
+Option,Model,ROC-AUC,PR-AUC,Brier,ECE,ROC-AUC gain over (a),Folds better than (a)
+"(a) cap at 1, as in the old notebook",Logistic Regression,0.851514,0.375231,0.0510973,0.0114063,0,0
+"(a) cap at 1, as in the old notebook",Random Forest,0.863063,0.395015,0.0493193,0.00545128,0,0
+"(a) cap at 1, as in the old notebook",XGBoost,0.862725,0.392094,0.049474,0.00437383,0,0
+"(a2) cap at 1, but not used to impute income",Logistic Regression,0.851511,0.375416,0.0510887,0.0112089,-2.51012e-06,3
+"(a2) cap at 1, but not used to impute income",Random Forest,0.863289,0.39519,0.0493106,0.00542735,0.000225951,2
+"(a2) cap at 1, but not used to impute income",XGBoost,0.863368,0.39178,0.0494758,0.00456582,0.000642178,4
+(b) log1p(DebtRatio) + missing-income flag,Logistic Regression,0.851689,0.374066,0.0511705,0.0114152,0.000175041,3
+(b) log1p(DebtRatio) + missing-income flag,Random Forest,0.863221,0.39589,0.0493145,0.00539401,0.0001581,2
+(b) log1p(DebtRatio) + missing-income flag,XGBoost,0.863408,0.392976,0.0494221,0.00467497,0.000682586,5
+(c) separate columns with / without income,Logistic Regression,0.852023,0.375231,0.0511009,0.0113375,0.000509545,3
+(c) separate columns with / without income,Random Forest,0.863608,0.396207,0.0492968,0.00634649,0.000544741,2
+(c) separate columns with / without income,XGBoost,0.863053,0.392254,0.049432,0.00519845,0.000327734,3
+(d) capped ratio + log of the rebuilt debt amount,Logistic Regression,0.852585,0.376503,0.0510211,0.0112959,0.00107138,4
+(d) capped ratio + log of the rebuilt debt amount,Random Forest,0.863687,0.397499,0.0492674,0.0060959,0.000623781,4
+(d) capped ratio + log of the rebuilt debt amount,XGBoost,0.863113,0.391028,0.0494764,0.00428985,0.000387174,4
